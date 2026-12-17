@@ -2,23 +2,25 @@ import java.util.*;
 
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        Map<Character, Integer> map = new HashMap<>();
+        Map<Character, Integer> last = new HashMap<>();
+
+        int maxlen = 0;
         int left = 0;
-        int result = 0;
 
-        for (int right = 0; right < s.length(); right++) {
-            char c = s.charAt(right);
-
-            // 이미 본 문자라면 left를 점프
-            if (map.containsKey(c)) {
-                left = Math.max(left, map.get(c) + 1);
+        for(int i=0; i<s.length(); i++){
+            char c = s.charAt(i);
+            // 이미 전에 나온적 있는 문자열
+            if(last.containsKey(c)
+            && left <= last.get(c)){
+                // 전에 나온 문자열 바로 다음부터
+                left = last.get(c) + 1;
             }
 
-            map.put(c, right);
+            last.put(s.charAt(i), i);
 
-            result = Math.max(result, right - left + 1);
+            if(maxlen < i - left + 1) maxlen = i - left + 1;
         }
 
-        return result;
+        return maxlen;
     }
 }
